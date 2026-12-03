@@ -23,7 +23,7 @@
                         <th class="px-6 py-4 font-semibold">Dueño</th>
                         <th class="px-6 py-4 font-semibold">Hectáreas</th>
                         <th class="px-6 py-4 font-semibold">Rubro</th>
-                        <th class="px-6 py-4 font-semibold">Ubicación</th>
+                        <th class="px-6 py-4 font-semibold">Estado</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-white/5 text-sm">
@@ -32,8 +32,10 @@
                         <td class="px-6 py-4 font-medium text-white">{{ tierra.nombre_finca }}</td>
                         <td class="px-6 py-4 text-gray-300">{{ tierra.dueño.username }}</td>
                         <td class="px-6 py-4 text-emerald-400 font-mono">{{ tierra.hectareas }} ha</td>
-                        <td class="px-6 py-4 text-gray-400">{{ tierra.rubro_principal }}</td>
-                        <td class="px-6 py-4 text-gray-400">{{ tierra.ubicacion }}</td>
+                        
+                        <!-- Usamos get_..._display para mostrar el texto bonito del catálogo -->
+                        <td class="px-6 py-4 text-gray-400">{{ tierra.get_rubro_principal_display }}</td>
+                        <td class="px-6 py-4 text-gray-400">{{ tierra.get_ubicacion_display }}</td>
                     </tr>
                     {% empty %}
                     <tr>
@@ -92,7 +94,7 @@
 
     <!-- Script para abrir y cerrar el modal -->
     <script>
-        // MAGIA: Si Django detecta errores en el formulario, abre el modal automáticamente al cargar la página
+        // MAGIA: Si Django detecta errores en el formulario, abre el modal automáticamente
         {% if form.errors %}
             document.addEventListener("DOMContentLoaded", function() {
                 abrirModal();

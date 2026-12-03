@@ -14,17 +14,45 @@ class Tierra(models.Model):
         ('otros', 'Otros'),
     ]
 
+    ESTADOS = [
+        ('', 'Seleccione un estado'),
+        ('amazonas', 'Amazonas'),
+        ('anzoategui', 'Anzoátegui'),
+        ('apure', 'Apure'),
+        ('aragua', 'Aragua'),
+        ('barinas', 'Barinas'),
+        ('bolivar', 'Bolívar'),
+        ('carabobo', 'Carabobo'),
+        ('cojedes', 'Cojedes'),
+        ('delta_amacuro', 'Delta Amacuro'),
+        ('falcon', 'Falcón'),
+        ('guarico', 'Guárico'),
+        ('lara', 'Lara'),
+        ('merida', 'Mérida'),
+        ('miranda', 'Miranda'),
+        ('monagas', 'Monagas'),
+        ('nueva_esparta', 'Nueva Esparta'),
+        ('portuguesa', 'Portuguesa'),
+        ('sucre', 'Sucre'),
+        ('tachira', 'Táchira'),
+        ('trujillo', 'Trujillo'),
+        ('vargas', 'La Guaira'),
+        ('yaracuy', 'Yaracuy'),
+        ('zulia', 'Zulia'),
+        ('distrito_capital', 'Distrito Capital'),
+        ('dependencias_federales', 'Dependencias Federales'),
+    ]
+
+
     dueño = models.ForeignKey(User, on_delete=models.CASCADE)
     nombre_finca = models.CharField(max_length=150)
-    
-    # Validación: Mínimo 0.01 hectáreas
     hectareas = models.DecimalField(
         max_digits=10, 
         decimal_places=2,
         validators=[MinValueValidator(0.01)] 
     )
     
-    ubicacion = models.CharField(max_length=200)
+    ubicacion = models.CharField(max_length=100, choices=ESTADOS, verbose_name="Estado")
     rubro_principal = models.CharField(max_length=100, choices=RUBROS)
     fecha_registro = models.DateTimeField(auto_now_add=True)
 

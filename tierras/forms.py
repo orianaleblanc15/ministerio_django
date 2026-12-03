@@ -9,7 +9,8 @@ class TierraForm(forms.ModelForm):
         widgets = {
             'nombre_finca': forms.TextInput(attrs={'class': 'w-full bg-[#0f172a] border border-white/10 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500 transition-all', 'placeholder': 'Ej: Finca La Esperanza'}),
             'hectareas': forms.NumberInput(attrs={'class': 'w-full bg-[#0f172a] border border-white/10 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500 transition-all', 'step': '0.01', 'min': '0.01'}),
-            'ubicacion': forms.TextInput(attrs={'class': 'w-full bg-[#0f172a] border border-white/10 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500 transition-all', 'placeholder': 'Ej: Municipio, Estado'}),
+            
+            'ubicacion': forms.Select(attrs={'class': 'w-full bg-[#0f172a] border border-white/10 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500 transition-all'}),
             'rubro_principal': forms.Select(attrs={'class': 'w-full bg-[#0f172a] border border-white/10 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500 transition-all'}),
         }
         
