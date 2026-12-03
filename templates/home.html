@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Ministerio{% endblock %}
+
+{% block content %}
+    <!-- Header con saludo -->
+    <div class="mb-10 flex justify-between items-end">
+        <div>
+            <h1 class="text-4xl font-extrabold text-white tracking-tight">Portal del Productor</h1>
+            <p class="text-emerald-400 mt-2 font-medium tracking-wide flex items-center">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse mr-2"></span>
+                Conexión segura establecida
+            </p>
+        </div>
+        <div class="text-right">
+            <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">Última actualización</p>
+            <p class="text-sm text-gray-300 font-mono">Hace un momento</p>
+        </div>
+    </div>
+
+    <!-- Tarjetas de Datos (Glassmorphism) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <!-- Card 1 -->
+        <div class="glass-card p-6">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Productores</p>
+                    <!-- AQUÍ ESTÁ LA MAGIA: Variable dinámica -->
+                    <h3 class="text-4xl font-extrabold text-white mt-2">{{ total_productores }}</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                    <i class="fas fa-users text-emerald-400 text-xl"></i>
+                </div>
+            </div>
+            <!-- Gráfico de línea falso decorativo -->
+            <div class="mt-4 h-10 w-full flex items-end space-x-1">
+                <div class="w-full bg-emerald-500/20 h-[40%] rounded-t-sm"></div>
+                <div class="w-full bg-emerald-500/30 h-[60%] rounded-t-sm"></div>
+                <div class="w-full bg-emerald-500/40 h-[50%] rounded-t-sm"></div>
+                <div class="w-full bg-emerald-500/60 h-[80%] rounded-t-sm"></div>
+                <div class="w-full bg-emerald-500 h-[100%] rounded-t-sm shadow-[0_0_10px_rgba(16,185,129,0.8)]"></div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card p-6">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Tierras</p>
+                    <!-- AQUÍ ESTÁ LA MAGIA: Variable dinámica -->
+                    <h3 class="text-4xl font-extrabold text-white mt-2">{{ total_tierras }}</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center border border-yellow-500/20">
+                    <i class="fas fa-map-marked-alt text-yellow-400 text-xl"></i>
+                </div>
+            </div>
+            <div class="mt-4 h-10 w-full flex items-end space-x-1">
+                <div class="w-full bg-yellow-500/20 h-[30%] rounded-t-sm"></div>
+                <div class="w-full bg-yellow-500/30 h-[70%] rounded-t-sm"></div>
+                <div class="w-full bg-yellow-500/50 h-[40%] rounded-t-sm"></div>
+                <div class="w-full bg-yellow-500/70 h-[90%] rounded-t-sm"></div>
+                <div class="w-full bg-yellow-500 h-[60%] rounded-t-sm shadow-[0_0_10px_rgba(245,158,11,0.8)]"></div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card p-6">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Incidencias</p>
+                    <!-- AQUÍ ESTÁ LA MAGIA: Variable dinámica -->
+                    <h3 class="text-4xl font-extrabold text-red-400 mt-2">{{ total_incidencias }}</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center border border-red-500/20">
+                    <i class="fas fa-exclamation-triangle text-red-400 text-xl"></i>
+                </div>
+            </div>
+            <div class="mt-4 h-10 w-full flex items-end space-x-1">
+                <div class="w-full bg-red-500/20 h-[90%] rounded-t-sm"></div>
+                <div class="w-full bg-red-500/40 h-[50%] rounded-t-sm"></div>
+                <div class="w-full bg-red-500/30 h-[30%] rounded-t-sm"></div>
+                <div class="w-full bg-red-500/60 h-[20%] rounded-t-sm"></div>
+                <div class="w-full bg-red-500 h-[10%] rounded-t-sm shadow-[0_0_10px_rgba(239,68,68,0.8)]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de Datos (Estilo Cyber) -->
+    <div class="glass-card overflow-hidden">
+        <div class="px-6 py-5 border-b border-white/5 flex justify-between items-center">
+            <h3 class="text-lg font-bold text-white tracking-wide">Registros Recientes</h3>
+            <button class="text-xs font-bold text-emerald-400 uppercase tracking-widest hover:text-white transition">Ver Todo</button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-white/5 text-gray-400 text-xs uppercase tracking-wider border-b border-white/5">
+                        <th class="px-6 py-4 font-semibold">Productor</th>
+                        <th class="px-6 py-4 font-semibold">Finca / Tierra</th>
+                        <th class="px-6 py-4 font-semibold">Rubro</th>
+                        <th class="px-6 py-4 font-semibold">Estado</th>
+                        <th class="px-6 py-4 font-semibold text-right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 text-sm">
+                    <!-- AQUÍ ESTÁ LA MAGIA: Bucle dinámico de Django -->
+                    {% for tierra in ultimas_tierras %}
+                    <tr class="hover:bg-white/5 transition duration-200 group">
+                        <td class="px-6 py-4 font-medium text-white flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-emerald-900 flex items-center justify-center text-xs mr-3 border border-emerald-500/50">
+                                <!-- Primera letra del nombre del dueño -->
+                                {{ tierra.dueño.username|first|upper }}
+                            </div>
+                            {{ tierra.dueño.username }}
+                        </td>
+                        <td class="px-6 py-4 text-gray-300 truncate max-w-[200px]" title="{{ tierra.nombre_finca }}">
+                            {{ tierra.nombre_finca }}
+                        </td>
+                        <td class="px-6 py-4 text-gray-400">{{ tierra.rubro_principal }}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full text-xs font-bold">
+                                ACTIVO
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <i class="fas fa-chevron-right text-gray-500 group-hover:text-emerald-400 transition cursor-pointer"></i>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <!-- Si la base de datos está vacía, mostramos esto -->
+                    <tr>
+                        <td colspan="5" class="px-6 py-8 text-center text-gray-500">
+                            No hay tierras registradas aún.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ministerio de Agricultura{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: #050B14; /* Fondo ultra oscuro */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.05), transparent 25%);
+            color: #E2E8F0;
+        }
+        
+        /* Sidebar de Cristal */
+        .glass-sidebar {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Tarjetas de Cristal */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 12px 40px 0 rgba(16, 185, 129, 0.15);
+        }
+
+        /* Efecto de luz deslizante en los bordes */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: 0.5s;
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+        /* Menú Activo Neón */
+        .nav-active {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, transparent 100%);
+            border-left: 4px solid #10B981;
+            color: #10B981 !important;
+            box-shadow: -4px 0 15px -3px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Scrollbar Oscura */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050B14; }
+        ::-webkit-scrollbar-thumb { background: #10B981; border-radius: 3px; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-gray-200">
+
+    <!-- Sidebar -->
+    <aside class="w-64 glass-sidebar flex flex-col z-20">
+        <div class="h-24 flex items-center justify-center border-b border-white/5">
+            <img src="{% static 'img/logo.png' %}" alt="Logo" class="h-12 mr-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+            <div>
+                <h1 class="text-sm font-extrabold tracking-widest text-white">AGRICULTURA</h1>
+                <p class="text-[10px] text-emerald-400 uppercase tracking-widest">Sistema Central</p>
+            </div>
+        </div>
+
+                <nav class="flex-1 px-3 py-8 space-y-2 overflow-y-auto">
+            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 px-4">Navegación</p>
+            
+            <!-- Dashboard / Inicio -->
+            <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}nav-active{% else %}text-gray-400 hover:text-white hover:bg-white/5{% endif %} flex items-center px-4 py-3 rounded-r-lg transition-all group">
+                <i class="fas fa-satellite-dish w-6 text-center {% if request.resolver_match.url_name != 'home' %}group-hover:text-emerald-400{% endif %}"></i>
+                <span class="ml-3 font-semibold">Inicio</span>
+            </a>
+
+            <!-- Productores -->
+            <a href="{% url 'lista_productores' %}" class="{% if request.resolver_match.url_name == 'lista_productores' %}nav-active{% else %}text-gray-400 hover:text-white hover:bg-white/5{% endif %} flex items-center px-4 py-3 rounded-r-lg transition-all group">
+                <i class="fas fa-users w-6 text-center {% if request.resolver_match.url_name != 'lista_productores' %}group-hover:text-emerald-400{% endif %}"></i>
+                <span class="ml-3 font-medium">Productores</span>
+            </a>
+
+            <!-- Tierras -->
+            <a href="{% url 'lista_tierras' %}" class="{% if request.resolver_match.url_name == 'lista_tierras' %}nav-active{% else %}text-gray-400 hover:text-white hover:bg-white/5{% endif %} flex items-center px-4 py-3 rounded-r-lg transition-all group">
+                <i class="fas fa-map w-6 text-center {% if request.resolver_match.url_name != 'lista_tierras' %}group-hover:text-emerald-400{% endif %}"></i>
+                <span class="ml-3 font-medium">Tierras</span>
+            </a>
+
+            <!-- Incidencias -->
+            <a href="{% url 'lista_incidencias' %}" class="{% if request.resolver_match.url_name == 'lista_incidencias' %}nav-active{% else %}text-gray-400 hover:text-white hover:bg-white/5{% endif %} flex items-center px-4 py-3 rounded-r-lg transition-all group">
+                <i class="fas fa-biohazard w-6 text-center {% if request.resolver_match.url_name != 'lista_incidencias' %}group-hover:text-emerald-400{% endif %}"></i>
+                <span class="ml-3 font-medium">Incidencias</span>
+            </a>
+
+            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mt-8 mb-4 px-4">Sistema</p>
+            
+            <!-- Admin -->
+            <a href="/admin/" class="flex items-center px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-r-lg transition-all group">
+                <i class="fas fa-shield-alt w-6 text-center group-hover:text-emerald-400 transition-colors"></i>
+                <span class="ml-3 font-medium">Admin</span>
+            </a>
+        </nav>
+        <div class="p-6 border-t border-white/5">
+            <div class="flex items-center justify-between bg-white/5 p-3 rounded-xl border border-white/5">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-900/50 flex items-center justify-center text-emerald-400 font-bold border border-emerald-500/30">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <div class="ml-3">
+                        <!-- Aquí mostramos el nombre del usuario real -->
+                        <p class="text-sm font-bold text-white">{{ request.user.username|capfirst }}</p>
+                        <p class="text-[10px] text-emerald-400">En línea</p>
+                    </div>
+                </div>
+                <!-- Botón de cerrar sesión -->
+                <a href="{% url 'logout' %}" class="text-red-400 hover:text-red-300 transition" title="Cerrar Sesión">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col relative">
+        <!-- Top Bar -->
+        <header class="h-20 bg-transparent flex items-center justify-between px-8 z-10 border-b border-white/5">
+            <div class="flex items-center bg-white/5 px-4 py-2 rounded-full border border-white/10 focus-within:border-emerald-500 transition-all w-96">
+                <i class="fas fa-search text-gray-400 mr-3"></i>
+                <input type="text" placeholder="Buscar en la base de datos..." class="bg-transparent border-none outline-none text-sm w-full text-white placeholder-gray-500">
+            </div>
+            <div class="flex items-center space-x-6 text-gray-400">
+                <button class="hover:text-emerald-400 transition relative">
+                    <i class="fas fa-bell text-lg"></i>
+                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-[#050B14]"></span>
+                </button>
+                <div class="h-6 w-px bg-white/10"></div>
+                <span class="text-xs font-medium tracking-wider uppercase">19 Nov, 2026</span>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-y-auto p-8 relative">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+</body>
+</html>

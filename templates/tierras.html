@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block title %}Gestión de Tierras{% endblock %}
+
+{% block content %}
+    <!-- Encabezado con el botón que abre el modal -->
+    <div class="mb-10 flex justify-between items-end">
+        <div>
+            <h1 class="text-3xl font-extrabold text-white tracking-tight">Gestión de Tierras</h1>
+            <p class="text-gray-400 mt-1">Listado de fincas y terrenos registrados.</p>
+        </div>
+        <button onclick="abrirModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-5 rounded-lg transition-all shadow-[0_0_15px_rgba(16,185,129,0.4)] flex items-center">
+            <i class="fas fa-plus mr-2"></i> Nueva Tierra
+        </button>
+    </div>
+
+    <!-- Tabla de Tierras -->
+    <div class="glass-card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-white/5 text-gray-400 text-xs uppercase tracking-wider border-b border-white/5">
+                        <th class="px-6 py-4 font-semibold">Finca</th>
+                        <th class="px-6 py-4 font-semibold">Dueño</th>
+                        <th class="px-6 py-4 font-semibold">Hectáreas</th>
+                        <th class="px-6 py-4 font-semibold">Rubro</th>
+                        <th class="px-6 py-4 font-semibold">Ubicación</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 text-sm">
+                    {% for tierra in tierras %}
+                    <tr class="hover:bg-white/5 transition duration-200">
+                        <td class="px-6 py-4 font-medium text-white">{{ tierra.nombre_finca }}</td>
+                        <td class="px-6 py-4 text-gray-300">{{ tierra.dueño.username }}</td>
+                        <td class="px-6 py-4 text-emerald-400 font-mono">{{ tierra.hectareas }} ha</td>
+                        <td class="px-6 py-4 text-gray-400">{{ tierra.rubro_principal }}</td>
+                        <td class="px-6 py-4 text-gray-400">{{ tierra.ubicacion }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-8 text-center text-gray-500">
+                            No hay tierras registradas.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL (Ventana Emergente) -->
+    <div id="modal-tierra" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-[#0f172a] border border-white/10 rounded-2xl shadow-2xl w-full max-w-lg p-8 transform scale-95 transition-transform duration-300" id="modal-contenido">
+            
+            <!-- Cabecera del Modal -->
+            <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                <h3 class="text-xl font-bold text-white"><i class="fas fa-map-marked-alt text-emerald-400 mr-2"></i> Registrar Nueva Tierra</h3>
+                <button onclick="cerrarModal()" class="text-gray-400 hover:text-white transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Formulario dentro del Modal -->
+            <form method="POST">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    {% for field in form %}
+                        <div>
+                            <label class="block text-gray-400 text-xs font-bold mb-1.5 uppercase tracking-wider">{{ field.label }}</label>
+                            {{ field }}
+                            
+                            <!-- Mostrar errores si los hay -->
+                            {% if field.errors %}
+                                <div class="text-red-400 text-xs mt-1 bg-red-500/10 p-2 rounded border border-red-500/20">
+                                    <i class="fas fa-exclamation-circle mr-1"></i> {{ field.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mt-8 flex justify-end space-x-3">
+                    <button type="button" onclick="cerrarModal()" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-6 rounded-lg transition-all shadow-[0_0_15px_rgba(16,185,129,0.4)]">
+                        Guardar Tierra
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script para abrir y cerrar el modal -->
+    <script>
+        // MAGIA: Si Django detecta errores en el formulario, abre el modal automáticamente al cargar la página
+        {% if form.errors %}
+            document.addEventListener("DOMContentLoaded", function() {
+                abrirModal();
+            });
+        {% endif %}
+
+        function abrirModal() {
+            const modal = document.getElementById('modal-tierra');
+            const contenido = document.getElementById('modal-contenido');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                contenido.classList.remove('scale-95');
+                contenido.classList.add('scale-100');
+            }, 10);
+        }
+
+        function cerrarModal() {
+            const modal = document.getElementById('modal-tierra');
+            const contenido = document.getElementById('modal-contenido');
+            contenido.classList.remove('scale-100');
+            contenido.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 150);
+        }
+    </script>
+{% endblock %}

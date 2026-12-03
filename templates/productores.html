@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Productores{% endblock %}
+
+{% block content %}
+    <div class="mb-10">
+        <h1 class="text-3xl font-extrabold text-white tracking-tight">Registro de Productores</h1>
+        <p class="text-gray-400 mt-1">Listado de ciudadanos registrados en el sistema agrícola.</p>
+    </div>
+
+    <div class="glass-card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-white/5 text-gray-400 text-xs uppercase tracking-wider border-b border-white/5">
+                        <th class="px-6 py-4 font-semibold">Usuario</th>
+                        <th class="px-6 py-4 font-semibold">Email</th>
+                        <th class="px-6 py-4 font-semibold">Rol</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 text-sm">
+                    {% for perfil in perfiles %}
+                    <tr class="hover:bg-white/5 transition duration-200">
+                        <td class="px-6 py-4 font-medium text-white flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-emerald-900 flex items-center justify-center text-xs mr-3 border border-emerald-500/50">
+                                {{ perfil.usuario.username|first|upper }}
+                            </div>
+                            {{ perfil.usuario.username }}
+                        </td>
+                        <td class="px-6 py-4 text-gray-300">{{ perfil.usuario.email|default:"Sin correo" }}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full text-xs font-bold uppercase">
+                                {{ perfil.rol }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="px-6 py-8 text-center text-gray-500">No hay productores registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

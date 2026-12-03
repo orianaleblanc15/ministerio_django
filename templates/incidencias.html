@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Incidencias{% endblock %}
+
+{% block content %}
+    <div class="mb-10 flex justify-between items-end">
+        <div>
+            <h1 class="text-3xl font-extrabold text-white tracking-tight">Reporte de Incidencias</h1>
+            <p class="text-gray-400 mt-1">Problemas y alertas reportadas en las tierras.</p>
+        </div>
+        <button onclick="abrirModal()" class="bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 px-5 rounded-lg transition-all shadow-[0_0_15px_rgba(239,68,68,0.4)] flex items-center">
+            <i class="fas fa-plus mr-2"></i> Nueva Incidencia
+        </button>
+    </div>
+
+    <div class="glass-card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-white/5 text-gray-400 text-xs uppercase tracking-wider border-b border-white/5">
+                        <th class="px-6 py-4 font-semibold">Tipo</th>
+                        <th class="px-6 py-4 font-semibold">Finca Afectada</th>
+                        <th class="px-6 py-4 font-semibold">Reportado por</th>
+                        <th class="px-6 py-4 font-semibold">Estado</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 text-sm">
+                    {% for incidencia in incidencias %}
+                    <tr class="hover:bg-white/5 transition duration-200">
+                        <td class="px-6 py-4 font-medium text-white">{{ incidencia.tipo }}</td>
+                        <td class="px-6 py-4 text-gray-300">{{ incidencia.tierra.nombre_finca }}</td>
+                        <td class="px-6 py-4 text-gray-400">{{ incidencia.reportado_por.username }}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 bg-red-500/10 text-red-400 border border-red-500/20 rounded-full text-xs font-bold uppercase">
+                                {{ incidencia.estado }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-8 text-center text-gray-500">No hay incidencias reportadas.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal para Incidencias -->
+    <div id="modal-incidencia" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-[#0f172a] border border-white/10 rounded-2xl shadow-2xl w-full max-w-lg p-8 transform scale-95 transition-transform duration-300" id="modal-contenido-incidencia">
+            
+            <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                <h3 class="text-xl font-bold text-white"><i class="fas fa-exclamation-triangle text-red-500 mr-2"></i> Reportar Incidencia</h3>
+                <button onclick="cerrarModal()" class="text-gray-400 hover:text-white transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    {% for field in form %}
+                        <div>
+                            <label class="block text-gray-400 text-xs font-bold mb-1.5 uppercase tracking-wider">{{ field.label }}</label>
+                            {{ field }}
+                        </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mt-8 flex justify-end space-x-3">
+                    <button type="button" onclick="cerrarModal()" class="px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition">Cancelar</button>
+                    <button type="submit" class="bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 px-6 rounded-lg transition-all shadow-[0_0_15px_rgba(239,68,68,0.4)]">Guardar Incidencia</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function abrirModal() {
+            const modal = document.getElementById('modal-incidencia');
+            const contenido = document.getElementById('modal-contenido-incidencia');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                contenido.classList.remove('scale-95');
+                contenido.classList.add('scale-100');
+            }, 10);
+        }
+
+        function cerrarModal() {
+            const modal = document.getElementById('modal-incidencia');
+            const contenido = document.getElementById('modal-contenido-incidencia');
+            contenido.classList.remove('scale-100');
+            contenido.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 150);
+        }
+    </script>
+{% endblock %}
