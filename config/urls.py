@@ -16,4 +16,6 @@ urlpatterns = [
     path('tierras/', tierras_views.lista_tierras, name='lista_tierras'),
     path('productores/', usuarios_views.lista_productores, name='lista_productores'),
     path('incidencias/', incidencias_views.lista_incidencias, name='lista_incidencias'),
+    path('tierras/eliminar/<int:tierra_id>/', tierras_views.eliminar_tierra, name='eliminar_tierra'),
+    path('tierras/editar/<int:tierra_id>/', tierras_views.editar_tierra, name='editar_tierra'),
 ]

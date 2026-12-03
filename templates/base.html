@@ -111,13 +111,15 @@
                 <i class="fas fa-biohazard w-6 text-center {% if request.resolver_match.url_name != 'lista_incidencias' %}group-hover:text-emerald-400{% endif %}"></i>
                 <span class="ml-3 font-medium">Incidencias</span>
             </a>
-
-            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mt-8 mb-4 px-4">Sistema</p>
+                      <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mt-8 mb-4 px-4">Sistema</p>
             
-            <!-- Admin -->
+            <!-- Admin (Solo visible para superusuarios) -->
+            {% if request.user.is_superuser %}
             <a href="/admin/" class="flex items-center px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-r-lg transition-all group">
                 <i class="fas fa-shield-alt w-6 text-center group-hover:text-emerald-400 transition-colors"></i>
                 <span class="ml-3 font-medium">Admin</span>
+            </a>
+            {% endif %}
             </a>
         </nav>
         <div class="p-6 border-t border-white/5">

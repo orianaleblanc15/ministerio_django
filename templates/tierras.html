@@ -24,6 +24,7 @@
                         <th class="px-6 py-4 font-semibold">Hectáreas</th>
                         <th class="px-6 py-4 font-semibold">Rubro</th>
                         <th class="px-6 py-4 font-semibold">Estado</th>
+                        <th class="px-6 py-4 font-semibold text-center">Acciones</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-white/5 text-sm">
@@ -32,14 +33,32 @@
                         <td class="px-6 py-4 font-medium text-white">{{ tierra.nombre_finca }}</td>
                         <td class="px-6 py-4 text-gray-300">{{ tierra.dueño.username }}</td>
                         <td class="px-6 py-4 text-emerald-400 font-mono">{{ tierra.hectareas }} ha</td>
-                        
-                        <!-- Usamos get_..._display para mostrar el texto bonito del catálogo -->
                         <td class="px-6 py-4 text-gray-400">{{ tierra.get_rubro_principal_display }}</td>
                         <td class="px-6 py-4 text-gray-400">{{ tierra.get_ubicacion_display }}</td>
+                        
+                        <!-- NUEVA COLUMNA DE ACCIONES -->
+                        <td class="px-6 py-4 text-center">
+                            {% if request.user == tierra.dueño or request.user.is_staff %}
+                                <!-- Botón Editar (Lápiz azul) -->
+                                <a href="{% url 'editar_tierra' tierra.id %}" 
+                                   class="text-blue-400 hover:text-blue-300 transition px-2"
+                                   title="Editar Tierra">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                
+                                <!-- Botón Eliminar (Basurero rojo) -->
+                                <a href="{% url 'eliminar_tierra' tierra.id %}" 
+                                   onclick="return confirm('¿Estás seguro de eliminar la finca {{ tierra.nombre_finca }}? Esta acción no se puede deshacer.')"
+                                   class="text-red-500 hover:text-red-700 transition px-2"
+                                   title="Eliminar Tierra">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            {% endif %}
+                        </td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="5" class="px-6 py-8 text-center text-gray-500">
+                        <td colspan="6" class="px-6 py-8 text-center text-gray-500">
                             No hay tierras registradas.
                         </td>
                     </tr>
@@ -53,9 +72,12 @@
     <div id="modal-tierra" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm transition-opacity">
         <div class="bg-[#0f172a] border border-white/10 rounded-2xl shadow-2xl w-full max-w-lg p-8 transform scale-95 transition-transform duration-300" id="modal-contenido">
             
-            <!-- Cabecera del Modal -->
+            <!-- Cabecera del Modal (Título Dinámico) -->
             <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
-                <h3 class="text-xl font-bold text-white"><i class="fas fa-map-marked-alt text-emerald-400 mr-2"></i> Registrar Nueva Tierra</h3>
+                <h3 class="text-xl font-bold text-white">
+                    <i class="fas fa-map-marked-alt text-emerald-400 mr-2"></i> 
+                    {% if editando %} Editar Tierra {% else %} Registrar Nueva Tierra {% endif %}
+                </h3>
                 <button onclick="cerrarModal()" class="text-gray-400 hover:text-white transition">
                     <i class="fas fa-times text-xl"></i>
                 </button>
@@ -85,7 +107,7 @@
                         Cancelar
                     </button>
                     <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-6 rounded-lg transition-all shadow-[0_0_15px_rgba(16,185,129,0.4)]">
-                        Guardar Tierra
+                        {% if editando %} Actualizar Tierra {% else %} Guardar Tierra {% endif %}
                     </button>
                 </div>
             </form>
@@ -94,8 +116,8 @@
 
     <!-- Script para abrir y cerrar el modal -->
     <script>
-        // MAGIA: Si Django detecta errores en el formulario, abre el modal automáticamente
-        {% if form.errors %}
+        // MAGIA: Abre el modal automáticamente si estamos editando o si hay errores
+        {% if form.errors or editando %}
             document.addEventListener("DOMContentLoaded", function() {
                 abrirModal();
             });
